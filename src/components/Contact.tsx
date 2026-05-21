@@ -109,20 +109,27 @@ const Contact = () => {
   }
 
   return (
-    <section id="contact" className="py-6 md:py-8 bg-background">
+    <section id="contact" className="py-20 md:py-28 section-band">
       <div className="container-max">
-        <h2 className="text-4xl md:text-5xl font-playfair font-bold text-glow text-center mb-6 md:mb-8">
-          {content.contact.title}
-        </h2>
-        
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
-          {/* Contact Form */}
-          <div className="card-professional">
+        <div className="text-center mb-12 md:mb-16">
+          <span className="section-eyebrow">— Reservations —</span>
+          <h2 className="text-4xl md:text-5xl font-playfair font-bold text-glow text-foreground tracking-tight">
+            {content.contact.title}
+          </h2>
+          <div className="rule-accent" />
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 md:gap-8 max-w-6xl mx-auto">
+          {/* Contact Form — primary panel, 3 columns of 5 on desktop */}
+          <div className="card-professional p-8 md:p-10 lg:col-span-3">
             {content.contact.formTitle && (
-              <h3 className="text-2xl font-playfair font-bold mb-6 text-foreground">
+              <h3 className="text-2xl md:text-3xl font-playfair font-bold mb-2 text-foreground tracking-tight">
                 {content.contact.formTitle}
               </h3>
             )}
+            <p className="text-sm text-muted-foreground mb-6">
+              Tell me about your event. I respond personally to every inquiry.
+            </p>
             
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -187,7 +194,7 @@ const Contact = () => {
                     value={formData.eventType}
                     onChange={handleInputChange}
                     required
-                    className="mt-1 w-full px-3 py-2 bg-input border border-border rounded-md text-foreground"
+                    className="mt-1 w-full px-3 h-10 bg-input border border-border rounded-md text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background transition-shadow"
                   >
                     <option value="">Select event type</option>
                     <option value="wedding">Wedding</option>
@@ -229,53 +236,65 @@ const Contact = () => {
             </form>
           </div>
 
-          {/* Contact Information */}
-          <div className="space-y-8">
-            <div className="card-professional">
+          {/* Contact Information — secondary panel, 2 cols of 5 */}
+          <div className="space-y-6 lg:col-span-2">
+            <div className="card-professional p-8">
               {content.contact.infoTitle && (
-                <h3 className="text-2xl font-playfair font-bold mb-6 text-foreground">
+                <h3 className="text-2xl font-playfair font-bold mb-6 text-foreground tracking-tight">
                   {content.contact.infoTitle}
                 </h3>
               )}
-              
-              <div className="space-y-4">
+
+              <div className="space-y-5">
                 {content.contact.emailLabel && (
-                  <div className="flex items-center space-x-3">
-                    <Mail className="w-5 h-5 text-primary" />
+                  <div className="flex items-start gap-3">
+                    <div className="mt-0.5 w-9 h-9 rounded-full bg-accent-soft dark:bg-primary/15 flex items-center justify-center flex-shrink-0">
+                      <Mail className="w-4 h-4 text-accent dark:text-primary" strokeWidth={1.75} />
+                    </div>
                     <div>
-                      <p className="font-semibold text-foreground">{content.contact.emailLabel}</p>
-                      <p className="text-muted-foreground">{content.contact.email}</p>
+                      <p className="font-semibold text-foreground text-sm uppercase tracking-[0.12em]">
+                        {content.contact.emailLabel}
+                      </p>
+                      <p className="text-muted-foreground text-base break-all">{content.contact.email}</p>
                     </div>
                   </div>
                 )}
 
                 {content.contact.phoneLabel && (
-                  <div className="flex items-center space-x-3">
-                    <Phone className="w-5 h-5 text-primary" />
+                  <div className="flex items-start gap-3">
+                    <div className="mt-0.5 w-9 h-9 rounded-full bg-accent-soft dark:bg-primary/15 flex items-center justify-center flex-shrink-0">
+                      <Phone className="w-4 h-4 text-accent dark:text-primary" strokeWidth={1.75} />
+                    </div>
                     <div>
-                      <p className="font-semibold text-foreground">{content.contact.phoneLabel}</p>
-                      <p className="text-muted-foreground">{content.contact.phone}</p>
+                      <p className="font-semibold text-foreground text-sm uppercase tracking-[0.12em]">
+                        {content.contact.phoneLabel}
+                      </p>
+                      <p className="text-muted-foreground text-base">{content.contact.phone}</p>
                     </div>
                   </div>
                 )}
 
                 {content.contact.locationLabel && (
-                  <div className="flex items-center space-x-3">
-                    <MapPin className="w-5 h-5 text-primary" />
+                  <div className="flex items-start gap-3">
+                    <div className="mt-0.5 w-9 h-9 rounded-full bg-accent-soft dark:bg-primary/15 flex items-center justify-center flex-shrink-0">
+                      <MapPin className="w-4 h-4 text-accent dark:text-primary" strokeWidth={1.75} />
+                    </div>
                     <div>
-                      <p className="font-semibold text-foreground">{content.contact.locationLabel}</p>
-                      <p className="text-muted-foreground">{content.contact.location}</p>
+                      <p className="font-semibold text-foreground text-sm uppercase tracking-[0.12em]">
+                        {content.contact.locationLabel}
+                      </p>
+                      <p className="text-muted-foreground text-base">{content.contact.location}</p>
                     </div>
                   </div>
                 )}
               </div>
             </div>
 
-            <div className="card-professional">
-              <h4 className="text-xl font-playfair font-bold mb-4 text-foreground">
+            <div className="card-professional p-8">
+              <h4 className="text-xl font-playfair font-bold mb-3 text-foreground tracking-tight">
                 {content.contact.responseTimeTitle}
               </h4>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground leading-relaxed">
                 {content.contact.responseTime}
               </p>
             </div>

@@ -11,43 +11,45 @@ const Hero = () => {
   }
 
   return (
-    <section id="home" className="min-h-screen md:min-h-[100vh] flex items-center justify-center relative overflow-hidden pt-20 md:pt-16 pb-8 md:pb-12">
+    <section id="home" className="dark min-h-screen md:min-h-[100vh] flex items-center justify-center relative overflow-hidden pt-20 md:pt-16 pb-8 md:pb-12 bg-background text-foreground isolate">
       {/* Mobile background - positioned lower */}
       <div className="absolute top-16 left-0 right-0 bottom-0 bg-background md:hidden">
         {content.hero.image ? (
           <img
             src={content.hero.image}
             alt="Ehab Guitarrista professional portrait with guitar on black background"
-            className="absolute inset-0 w-full h-full object-cover object-[center_20%] opacity-80"
+            className="absolute inset-0 w-full h-full object-cover object-[center_20%]"
           />
         ) : null}
-        <div className="absolute inset-0 bg-background/30"></div>
-        {/* Bokeh circles */}
-        <div className="absolute top-1/4 left-1/4 w-16 h-16 bg-primary/20 rounded-full blur-xl"></div>
-        <div className="absolute top-1/3 right-1/3 w-24 h-24 bg-primary/15 rounded-full blur-2xl"></div>
-        <div className="absolute bottom-1/3 left-1/3 w-20 h-20 bg-primary/10 rounded-full blur-xl"></div>
-        <div className="absolute top-1/2 right-1/4 w-32 h-32 bg-primary/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-1/2 w-28 h-28 bg-primary/15 rounded-full blur-2xl"></div>
-        <div className="absolute top-2/3 left-1/6 w-18 h-18 bg-primary/20 rounded-full blur-xl"></div>
+        {/* Static dark scrim — bottom-weighted for text legibility, theme-independent */}
+        <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.25) 45%, rgba(0,0,0,0.55) 100%)' }}></div>
+        {/* Bokeh — neutral white tint, theme-independent */}
+        <div className="absolute top-1/4 left-1/4 w-16 h-16 rounded-full blur-xl" style={{ backgroundColor: 'rgba(255,255,255,0.10)' }}></div>
+        <div className="absolute top-1/3 right-1/3 w-24 h-24 rounded-full blur-2xl" style={{ backgroundColor: 'rgba(255,255,255,0.07)' }}></div>
+        <div className="absolute bottom-1/3 left-1/3 w-20 h-20 rounded-full blur-xl" style={{ backgroundColor: 'rgba(255,255,255,0.06)' }}></div>
+        <div className="absolute top-1/2 right-1/4 w-32 h-32 rounded-full blur-3xl" style={{ backgroundColor: 'rgba(255,255,255,0.05)' }}></div>
+        <div className="absolute bottom-1/4 right-1/2 w-28 h-28 rounded-full blur-2xl" style={{ backgroundColor: 'rgba(255,255,255,0.07)' }}></div>
+        <div className="absolute top-2/3 left-1/6 w-18 h-18 rounded-full blur-xl" style={{ backgroundColor: 'rgba(255,255,255,0.10)' }}></div>
       </div>
-      
+
       {/* Desktop background - original positioning */}
       <div className="absolute inset-0 top-16 bg-background hidden md:block">
         {content.hero.image ? (
           <img
             src={content.hero.image}
             alt="Ehab Guitarrista professional portrait with guitar on black background"
-            className="absolute inset-0 w-full h-full object-cover object-[center_20%] opacity-80"
+            className="absolute inset-0 w-full h-full object-cover object-[center_20%]"
           />
         ) : null}
-        <div className="absolute inset-0 bg-background/30"></div>
-        {/* Bokeh circles */}
-        <div className="absolute top-1/4 left-1/4 w-16 h-16 bg-primary/20 rounded-full blur-xl"></div>
-        <div className="absolute top-1/3 right-1/3 w-24 h-24 bg-primary/15 rounded-full blur-2xl"></div>
-        <div className="absolute bottom-1/3 left-1/3 w-20 h-20 bg-primary/10 rounded-full blur-xl"></div>
-        <div className="absolute top-1/2 right-1/4 w-32 h-32 bg-primary/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-1/2 w-28 h-28 bg-primary/15 rounded-full blur-2xl"></div>
-        <div className="absolute top-2/3 left-1/6 w-18 h-18 bg-primary/20 rounded-full blur-xl"></div>
+        {/* Static dark scrim — bottom-weighted for text legibility, theme-independent */}
+        <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.25) 45%, rgba(0,0,0,0.55) 100%)' }}></div>
+        {/* Bokeh — neutral white tint, theme-independent */}
+        <div className="absolute top-1/4 left-1/4 w-16 h-16 rounded-full blur-xl" style={{ backgroundColor: 'rgba(255,255,255,0.10)' }}></div>
+        <div className="absolute top-1/3 right-1/3 w-24 h-24 rounded-full blur-2xl" style={{ backgroundColor: 'rgba(255,255,255,0.07)' }}></div>
+        <div className="absolute bottom-1/3 left-1/3 w-20 h-20 rounded-full blur-xl" style={{ backgroundColor: 'rgba(255,255,255,0.06)' }}></div>
+        <div className="absolute top-1/2 right-1/4 w-32 h-32 rounded-full blur-3xl" style={{ backgroundColor: 'rgba(255,255,255,0.05)' }}></div>
+        <div className="absolute bottom-1/4 right-1/2 w-28 h-28 rounded-full blur-2xl" style={{ backgroundColor: 'rgba(255,255,255,0.07)' }}></div>
+        <div className="absolute top-2/3 left-1/6 w-18 h-18 rounded-full blur-xl" style={{ backgroundColor: 'rgba(255,255,255,0.10)' }}></div>
       </div>
       
       {/* Content */}
@@ -58,7 +60,10 @@ const Hero = () => {
           </h1>
         )}
         {content.hero.subtitle && (
-          <h2 className="text-xl md:text-2xl text-foreground md:text-muted-foreground mb-8 font-inter animate-fade-in opacity-90 md:opacity-100">
+          <h2
+            className="text-xl md:text-2xl text-foreground/90 mb-8 font-inter animate-fade-in"
+            style={{ textShadow: '0 2px 14px rgba(0,0,0,0.65), 0 0 4px rgba(0,0,0,0.45)' }}
+          >
             {content.hero.subtitle}
           </h2>
         )}

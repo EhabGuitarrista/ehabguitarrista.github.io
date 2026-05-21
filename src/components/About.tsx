@@ -22,29 +22,34 @@ const About = () => {
   console.log('Content loading state:', loading);
 
   return (
-    <section id="about" className="bg-background pt-8 md:pt-12 pb-8 md:pb-12">
+    <section id="about" className="bg-background pt-16 md:pt-24 pb-12 md:pb-16">
       {content.about.title && (
-        <div className="text-center mb-8 md:mb-12">
+        <div className="text-center mb-10 md:mb-14">
+          <span className="section-eyebrow">— The Artist —</span>
           <h2 className="text-4xl md:text-5xl font-playfair font-bold text-primary text-glow">
             {content.about.title}
           </h2>
+          <div className="rule-accent" />
         </div>
       )}
-      
+
       <div className="container-max px-6 pb-6 md:pb-8">
         
         <div className={`grid grid-cols-1 ${content.videos?.aboutSection?.file && (content.videos.aboutSection.file.includes('youtube.com') || content.videos.aboutSection.file.includes('youtu.be')) ? 'lg:grid-cols-2' : ''} gap-6 md:gap-8 items-start mb-6 md:mb-8`}>
-          {/* Professional Video */}
+          {/* Professional Video — framed in photo-mat treatment so it sits like
+              an inset plate on the programme page rather than floating raw. */}
           {content.videos?.aboutSection?.file &&
            (content.videos.aboutSection.file.includes('youtube.com') ||
             content.videos.aboutSection.file.includes('youtu.be')) && (
             <div className="w-full">
-              <div className="bg-card border border-border rounded-lg overflow-hidden w-full">
-                <YouTubeEmbed
-                  url={content.videos.aboutSection.file}
-                  title="About Ehab Guitarrista"
-                  className="w-full"
-                />
+              <div className="photo-frame p-1.5 md:p-2 rounded-xl">
+                <div className="bg-card border border-border rounded-lg overflow-hidden w-full">
+                  <YouTubeEmbed
+                    url={content.videos.aboutSection.file}
+                    title="About Ehab Guitarrista"
+                    className="w-full"
+                  />
+                </div>
               </div>
             </div>
           )}
@@ -77,15 +82,23 @@ const About = () => {
           </div>
         </div>
         
-        {/* Extended Bio */}
-        <div className="mb-6 md:mb-8">
+        {/* Extended Bio — restyled as a programme "second-leaf" card */}
+        <div className="mb-10 md:mb-14">
           <Collapsible open={isExtendedBioOpen} onOpenChange={setIsExtendedBioOpen}>
-            <CollapsibleTrigger className="flex items-center justify-center w-full bg-card border border-border rounded-lg p-4 text-foreground hover:bg-card/80 transition-colors">
-              <span className="text-xl font-playfair font-semibold">Extended Biography</span>
-              <span className="ml-2">{isExtendedBioOpen ? '−' : '+'}</span>
+            <CollapsibleTrigger className="card-professional flex items-center justify-center w-full text-foreground group cursor-pointer">
+              <span className="text-xl font-playfair font-semibold tracking-tight">
+                Extended Biography
+              </span>
+              <span
+                className="ml-3 inline-flex items-center justify-center w-6 h-6 rounded-full border border-border-strong text-foreground/80 text-sm font-medium transition-transform duration-300 group-hover:border-accent group-hover:text-accent"
+                style={{ transform: isExtendedBioOpen ? 'rotate(45deg)' : 'rotate(0deg)' }}
+                aria-hidden="true"
+              >
+                +
+              </span>
             </CollapsibleTrigger>
             <CollapsibleContent className="mt-4">
-              <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+              <div className="card-professional p-6 md:p-8 space-y-5">
                 {content.about.extendedBio && (
                   <>
                     {(content.about.extendedBio.earlyLife.title || content.about.extendedBio.earlyLife.text) && (
@@ -146,52 +159,70 @@ const About = () => {
           </Collapsible>
         </div>
         
-        {/* Stats Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {/* Stats Grid — programme accolades. Terracotta numerals (light) /
+            primary white (dark). Playfair Display for the numerals so they
+            read as editorial pull-quotes. */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
           {(content.stats.yearsPerforming.number || content.stats.yearsPerforming.label) && (
             <div className="stats-card">
-              <Calendar className="w-8 h-8 text-primary mx-auto mb-3" />
+              <Calendar className="w-7 h-7 text-foreground/55 dark:text-primary mx-auto mb-4" strokeWidth={1.5} />
               {content.stats.yearsPerforming.number && (
-                <h3 className="text-3xl font-bold text-primary mb-1">{content.stats.yearsPerforming.number}</h3>
+                <h3 className="font-playfair text-4xl md:text-5xl font-bold mb-1 text-accent dark:text-primary tracking-tight">
+                  {content.stats.yearsPerforming.number}
+                </h3>
               )}
               {content.stats.yearsPerforming.label && (
-                <p className="text-muted-foreground">{content.stats.yearsPerforming.label}</p>
+                <p className="text-sm uppercase tracking-[0.15em] text-muted-foreground mt-2">
+                  {content.stats.yearsPerforming.label}
+                </p>
               )}
             </div>
           )}
 
           {(content.stats.citiesToured.number || content.stats.citiesToured.label) && (
             <div className="stats-card">
-              <MapPin className="w-8 h-8 text-primary mx-auto mb-3" />
+              <MapPin className="w-7 h-7 text-foreground/55 dark:text-primary mx-auto mb-4" strokeWidth={1.5} />
               {content.stats.citiesToured.number && (
-                <h3 className="text-3xl font-bold text-primary mb-1">{content.stats.citiesToured.number}</h3>
+                <h3 className="font-playfair text-4xl md:text-5xl font-bold mb-1 text-accent dark:text-primary tracking-tight">
+                  {content.stats.citiesToured.number}
+                </h3>
               )}
               {content.stats.citiesToured.label && (
-                <p className="text-muted-foreground">{content.stats.citiesToured.label}</p>
+                <p className="text-sm uppercase tracking-[0.15em] text-muted-foreground mt-2">
+                  {content.stats.citiesToured.label}
+                </p>
               )}
             </div>
           )}
 
           {(content.stats.showsPlayed.number || content.stats.showsPlayed.label) && (
             <div className="stats-card">
-              <Users className="w-8 h-8 text-primary mx-auto mb-3" />
+              <Users className="w-7 h-7 text-foreground/55 dark:text-primary mx-auto mb-4" strokeWidth={1.5} />
               {content.stats.showsPlayed.number && (
-                <h3 className="text-3xl font-bold text-primary mb-1">{content.stats.showsPlayed.number}</h3>
+                <h3 className="font-playfair text-4xl md:text-5xl font-bold mb-1 text-accent dark:text-primary tracking-tight">
+                  {content.stats.showsPlayed.number}
+                </h3>
               )}
               {content.stats.showsPlayed.label && (
-                <p className="text-muted-foreground">{content.stats.showsPlayed.label}</p>
+                <p className="text-sm uppercase tracking-[0.15em] text-muted-foreground mt-2">
+                  {content.stats.showsPlayed.label}
+                </p>
               )}
             </div>
           )}
 
           {(content.stats.awardsWon.number || content.stats.awardsWon.label) && (
             <div className="stats-card">
-              <Award className="w-8 h-8 text-primary mx-auto mb-3" />
+              <Award className="w-7 h-7 text-foreground/55 dark:text-primary mx-auto mb-4" strokeWidth={1.5} />
               {content.stats.awardsWon.number && (
-                <h3 className="text-3xl font-bold text-primary mb-1">{content.stats.awardsWon.number}</h3>
+                <h3 className="font-playfair text-4xl md:text-5xl font-bold mb-1 text-accent dark:text-primary tracking-tight">
+                  {content.stats.awardsWon.number}
+                </h3>
               )}
               {content.stats.awardsWon.label && (
-                <p className="text-muted-foreground">{content.stats.awardsWon.label}</p>
+                <p className="text-sm uppercase tracking-[0.15em] text-muted-foreground mt-2">
+                  {content.stats.awardsWon.label}
+                </p>
               )}
             </div>
           )}

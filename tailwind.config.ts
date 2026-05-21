@@ -56,6 +56,10 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
+				'accent-soft': 'hsl(var(--accent-soft))',
+				'section-band': 'hsl(var(--section-band))',
+				'border-strong': 'hsl(var(--border-strong))',
+				'photo-mat': 'hsl(var(--photo-mat))',
 			},
 			borderRadius: {
 				lg: 'var(--radius)',

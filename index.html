@@ -38,6 +38,19 @@
     <!-- Google Site Verification -->
     <meta name="google-site-verification" content="google37c02b8b5993f28b" />
 
+    <!-- Theme: apply before paint to prevent flash-of-wrong-theme (FOUC) -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('eg-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = stored && stored !== 'system' ? stored : (prefersDark ? 'dark' : 'light');
+          if (theme === 'dark') document.documentElement.classList.add('dark');
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) { /* localStorage blocked — fall through to default */ }
+      })();
+    </script>
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-CH3X0VQRFQ"></script>
     <script>

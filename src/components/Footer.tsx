@@ -11,8 +11,8 @@ const Footer = () => {
 
 
   return (
-    <footer className="bg-background border-t border-border">
-      <div className="container-max py-12 px-6">
+    <footer className="bg-background border-t-2 border-border-strong/40 dark:border-border">
+      <div className="container-max py-14 px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
           
           {/* Brand Section */}

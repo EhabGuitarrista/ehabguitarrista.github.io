@@ -34,21 +34,23 @@ const DynamicVideoSection = ({ video, index }: { video: PerformanceVideo; index:
 
   return (
     <div className="w-full">
-      <h3 className="text-xl font-playfair font-semibold text-center text-foreground mb-4 md:mb-6">
+      <h3 className="text-xl md:text-2xl font-playfair font-semibold text-center text-foreground mb-3 md:mb-4 tracking-tight">
         {video.title}
       </h3>
       {video.description && (
-        <p className="text-center text-muted-foreground mb-4 md:mb-6 max-w-2xl mx-auto">
+        <p className="text-center text-muted-foreground mb-5 md:mb-6 max-w-2xl mx-auto leading-relaxed">
           {video.description}
         </p>
       )}
       <div className={`w-full ${maxWidth} mx-auto`}>
-        <div className="bg-card border border-border rounded-lg overflow-hidden">
-          <YouTubeEmbed
-            url={video.video}
-            title={video.title}
-            className="w-full"
-          />
+        <div className="photo-frame p-1.5 md:p-2 rounded-xl">
+          <div className="bg-card border border-border rounded-lg overflow-hidden">
+            <YouTubeEmbed
+              url={video.video}
+              title={video.title}
+              className="w-full"
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -194,18 +196,20 @@ const Performances = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
-      
-      <main className="pt-20">
-        {/* Hero Section */}
-        <section className="pt-4 pb-4 md:pt-6 md:pb-6 bg-background">
+
+      <main className="pt-24">
+        {/* Programme cover */}
+        <section className="pt-8 pb-10 md:pt-12 md:pb-14 bg-background">
           <div className="container-max text-center">
+            <span className="section-eyebrow">— Programme —</span>
             {content.performancePage?.mainTitle && (
-              <h1 className="text-4xl md:text-6xl font-playfair font-bold text-glow mb-4 md:mb-6">
+              <h1 className="text-4xl md:text-6xl font-playfair font-bold text-glow text-foreground tracking-tight mb-3">
                 {content.performancePage.mainTitle}
               </h1>
             )}
+            <div className="rule-accent" />
             {content.performancePage?.mainSubtitle && (
-              <p className="text-xl text-muted-foreground mb-4 md:mb-6 max-w-3xl mx-auto font-inter">
+              <p className="text-lg md:text-xl text-muted-foreground mb-8 md:mb-12 max-w-3xl mx-auto font-inter leading-relaxed">
                 {content.performancePage.mainSubtitle}
               </p>
             )}
@@ -232,33 +236,40 @@ const Performances = () => {
           </div>
         </section>
 
-        {/* Event Posters */}
-        <section className="py-6 md:py-8 bg-background">
+        {/* Event Posters — programme listings */}
+        <section className="py-16 md:py-24 section-band">
           <div className="container-max">
-            {content.performancePage?.eventsTitle && (
-              <h2 className="text-4xl md:text-5xl font-playfair font-bold text-glow text-center mb-4 md:mb-6">
-                {content.performancePage.eventsTitle}
-              </h2>
-            )}
-            {content.performancePage?.eventsDescription && (
-              <p className="text-lg text-muted-foreground text-center mb-6 md:mb-8 max-w-3xl mx-auto font-inter">
-                {content.performancePage.eventsDescription}
-              </p>
-            )}
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 container-max">
+            <div className="text-center mb-10 md:mb-14">
+              <span className="section-eyebrow">— Upcoming —</span>
+              {content.performancePage?.eventsTitle && (
+                <h2 className="text-4xl md:text-5xl font-playfair font-bold text-glow text-foreground tracking-tight">
+                  {content.performancePage.eventsTitle}
+                </h2>
+              )}
+              <div className="rule-accent" />
+              {content.performancePage?.eventsDescription && (
+                <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto font-inter leading-relaxed">
+                  {content.performancePage.eventsDescription}
+                </p>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 container-max">
               {content.upcomingEvents && content.upcomingEvents.length > 0 ? (
                 content.upcomingEvents.map((event, index) => (
-                  <div key={index} className="bg-card border border-border rounded-lg overflow-hidden group cursor-pointer hover:border-primary/50 transition-colors">
-                    <div className="aspect-[3/4] bg-muted overflow-hidden">
+                  <div
+                    key={index}
+                    className="card-professional p-0 overflow-hidden group cursor-pointer"
+                  >
+                    <div className="aspect-[3/4] bg-photo-mat dark:bg-muted overflow-hidden">
                       <img
                         src={event.url}
                         alt={event.alt || `${event.title} event poster`}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                       />
                     </div>
-                    <div className="p-4 space-y-3">
-                      <h3 className="text-lg font-semibold text-foreground text-center">
+                    <div className="p-5 md:p-6 space-y-3">
+                      <h3 className="text-xl font-playfair font-semibold text-foreground text-center tracking-tight">
                         {event.title}
                       </h3>
 
@@ -306,13 +317,14 @@ const Performances = () => {
             </div>
             
             {content.bookExperience?.title && (
-              <div className="text-center mt-6 md:mt-8">
-                <div className="bg-card border border-border rounded-lg p-8 max-w-2xl mx-auto">
-                  <h3 className="text-2xl font-playfair font-bold text-foreground mb-4">
+              <div className="text-center mt-14 md:mt-20">
+                <div className="card-professional p-10 md:p-12 max-w-2xl mx-auto">
+                  <span className="section-eyebrow">— Booking —</span>
+                  <h3 className="text-2xl md:text-3xl font-playfair font-bold text-foreground mb-4 tracking-tight">
                     {content.bookExperience.title}
                   </h3>
                   {content.bookExperience.description && (
-                    <p className="text-muted-foreground mb-6">
+                    <p className="text-muted-foreground mb-7 leading-relaxed max-w-md mx-auto">
                       {content.bookExperience.description}
                     </p>
                   )}

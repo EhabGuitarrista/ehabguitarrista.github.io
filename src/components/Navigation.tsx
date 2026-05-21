@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useCMSContent } from "@/hooks/useCMSContent";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -76,26 +77,34 @@ const Navigation = () => {
     }`}>
       <div className="container-max">
         <div className="flex justify-between items-center h-16">
-          {/* Logo */}
+          {/* Logo — always white over hero, themed when scrolled past it */}
           {content.navigation.logoText && (
             <div className="flex-shrink-0">
-              <h2 className="text-3xl font-playfair font-bold text-white text-glow tracking-wide">
+              <h2 className={`text-2xl sm:text-3xl font-playfair font-bold tracking-wide transition-colors duration-300 ${
+                isScrolled ? 'text-foreground' : 'text-white text-glow'
+              }`}>
                 {content.navigation.logoText}
               </h2>
             </div>
           )}
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-10">
+          <div className="hidden md:flex items-center space-x-8 lg:space-x-10">
             {navItems.map((item) => (
               <button
                 key={item.name}
                 onClick={() => scrollToSection(item.href)}
-                className="text-foreground hover:text-primary transition-all duration-300 font-inter font-medium tracking-wide text-lg transform hover:scale-105"
+                className={`hover:text-primary transition-all duration-300 font-inter font-medium tracking-wide text-lg transform hover:scale-105 ${
+                  isScrolled ? 'text-foreground' : 'text-white/95'
+                }`}
               >
                 {item.name}
               </button>
             ))}
+            {/* Toggle wrapped in `.dark` when over hero so its internals use dark visuals */}
+            <div className={isScrolled ? '' : 'dark'}>
+              <ThemeToggle />
+            </div>
             {content.navigation.ctaButton && (
               <Button
                 className="btn-primary transform hover:scale-105 transition-all duration-300"
@@ -106,12 +115,17 @@ const Navigation = () => {
             )}
           </div>
 
-          {/* Mobile menu button */}
-          <div className="md:hidden">
+          {/* Mobile controls — toggle persistent next to hamburger */}
+          <div className="flex items-center gap-3 md:hidden">
+            <div className={isScrolled ? '' : 'dark'}>
+              <ThemeToggle />
+            </div>
             <Button
               variant="ghost"
               size="sm"
+              aria-label={isOpen ? "Close menu" : "Open menu"}
               onClick={() => setIsOpen(!isOpen)}
+              className={isScrolled ? '' : 'text-white hover:text-white/80'}
             >
               {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </Button>

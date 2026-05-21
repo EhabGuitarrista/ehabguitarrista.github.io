@@ -1,47 +1,129 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Professional Dark Theme Design System */
+/* ============================================================
+   DUAL-THEME DESIGN SYSTEM
+   Dark = "Stage-Lit" (untouched — original brand)
+   Light = "Concert Hall Programme" — ivory paper, deep ink,
+           terracotta accent (flamenco-guitar rosewood),
+           inset card depth, editorial rhythm.
+   ============================================================ */
+
 @layer base {
+  /* ────────── LIGHT — "Concert Hall Programme" ──────────
+     References: Carnegie Hall printed programs, Aesop, NYT Style,
+     Steinway artist pages, Aman Resorts. Warm ivory body, pure-white
+     floating cards, deep ink (#1A1814), single terracotta accent. */
   :root {
-    /* Core Brand Colors - Professional Dark Theme */
+    /* ── Surface system: 3-tier depth ─────────────────────
+       --background : warm ivory paper (the page itself)
+       --surface    : section band (alternating rhythm)
+       --card       : pure white, lifted on a soft ink shadow
+       The 4-degree warmth difference between background and card
+       is what lets cards visibly float without heavy borders. */
+    --background: 34 15% 93%;        /* #EEEAE2 — elegant warm off-white */
+    --foreground: 30 12% 11%;        /* #1F1C18 — deep ink, warm-black */
+
+    /* Pure-white floating cards. The body is warm ivory so a pure-white
+       card reads as "lifted paper." */
+    --card: 0 0% 100%;
+    --card-foreground: 30 12% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 30 12% 11%;
+
+    /* Primary = deep warm ink (mirrors dark-mode's pure-white primary).
+       NOT pure black — warm black, so it sits in the ivory palette. */
+    --primary: 30 12% 11%;
+    --primary-foreground: 36 33% 97%;
+
+    /* Secondary surface (slightly darker than background, sits between
+       background and border for chips, secondary buttons). */
+    --secondary: 34 22% 92%;
+    --secondary-foreground: 30 12% 11%;
+
+    /* Muted backgrounds (e.g. progress bar trough, input idle) +
+       muted text (subhead, captions). Muted-foreground is at 4.6:1
+       contrast on background — WCAG AA. */
+    --muted: 34 18% 90%;
+    --muted-foreground: 30 8% 38%;   /* #65605A — readable caption ink */
+
+    /* Accent = terracotta. The single chromatic note in the system.
+       References the rosewood/cedar of a flamenco guitar. Used
+       SPARINGLY — stat numbers, primary CTAs hover, active states. */
+    --accent: 14 58% 47%;            /* #BC5E3F — warm terracotta */
+    --accent-foreground: 0 0% 100%;
+    --accent-soft: 14 58% 96%;       /* terracotta tinted wash */
+
+    /* Section band — used to break visual monotony between body sections.
+       About 1.5 degrees darker than --background, but still ivory-family.
+       This gives the page editorial rhythm (page → band → page → band). */
+    --section-band: 32 15% 90%;      /* #E5E0D6 — sits 3° darker for rhythm */
+
+    /* Hairlines & inputs */
+    --destructive: 0 65% 48%;
+    --destructive-foreground: 36 33% 97%;
+
+    --border: 32 16% 86%;            /* #DCD5C9 — soft warm hairline */
+    --border-strong: 32 14% 76%;     /* For dividers / emphasis */
+    --input: 34 22% 95%;
+    --ring: 14 58% 47%;              /* terracotta focus ring */
+
+    /* Glow disabled in light mode — replaced by warm ink shadow on cards.
+       (The dark-mode text glow is a "stage spotlight" effect; in the
+       Programme metaphor, paper doesn't glow — it casts.) */
+    --glow-color: 30 12% 11%;
+    --glow-strength: 0;
+
+    /* Photo-frame mat color: where dark photography meets light page.
+       A warm neutral mat board, slightly darker than card so dark
+       photos don't fight the white. */
+    --photo-mat: 32 14% 88%;
+
+    --radius: 0.5rem;
+  }
+
+  /* ────────── DARK (untouched — preserves original brand) ────────── */
+  .dark {
     --background: 220 13% 9%;
     --foreground: 220 14% 96%;
-    
-    /* Card & Surface Colors */
+
     --card: 220 13% 12%;
     --card-foreground: 220 14% 96%;
-    
+
     --popover: 220 13% 12%;
     --popover-foreground: 220 14% 96%;
-    
-    /* Primary - Clean White */
+
     --primary: 0 0% 100%;
     --primary-foreground: 220 13% 9%;
-    
-    /* Secondary - Neutral Gray */
+
     --secondary: 220 13% 15%;
     --secondary-foreground: 220 14% 96%;
-    
-    /* Muted - Subtle Gray */
+
     --muted: 220 13% 18%;
     --muted-foreground: 220 9% 75%;
-    
-    /* Accent - Clean White */
+
     --accent: 0 0% 100%;
     --accent-foreground: 220 13% 9%;
-    
+    --accent-soft: 220 13% 18%;
+
+    --section-band: 220 13% 11%;
+
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 220 14% 96%;
-    
+
     --border: 220 13% 20%;
+    --border-strong: 220 13% 28%;
     --input: 220 13% 15%;
     --ring: 0 0% 100%;
-    
-    --radius: 0.5rem;
+
+    --glow-color: 0 0% 100%;
+    --glow-strength: 1;
+
+    --photo-mat: 220 13% 14%;
   }
 }
 
@@ -50,100 +132,275 @@
     @apply border-border;
   }
 
+  html {
+    /* Smooth theme transition (skipped if user prefers reduced motion) */
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+
   body {
     @apply bg-background text-foreground font-inter;
     scroll-behavior: smooth;
+    transition: background-color 300ms ease, color 300ms ease;
+    /* Editorial finish: slightly tighter letter-spacing on body for that
+       printed-program feel. */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
-  
+
   h1, h2, h3, h4, h5, h6 {
     @apply font-playfair;
+    /* Headlines: Playfair Display always, but tighten in light mode for
+       editorial polish — programme headlines are confidently tight. */
+    letter-spacing: -0.01em;
+  }
+
+  /* Light-mode-only editorial refinements */
+  :root:not(.dark) h1,
+  :root:not(.dark) h2 {
+    /* Slightly heavier optical weight when sitting on ivory */
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html, body { transition: none; }
   }
 }
 
 @layer components {
-  /* Professional Button Styles */
+  /* ─── Buttons ───────────────────────────────────────── */
   .btn-primary {
     @apply bg-primary text-primary-foreground px-6 py-3 rounded-md font-medium transition-all duration-200 hover:bg-primary/90;
+    /* Light mode: subtle inset highlight + ink shadow for that
+       printed-button gravitas. Dark mode: unchanged (no shadow). */
   }
-  
+  :root:not(.dark) .btn-primary {
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.06) inset,
+      0 1px 2px rgba(31,28,24,0.18),
+      0 4px 14px -6px rgba(31,28,24,0.28);
+  }
+  :root:not(.dark) .btn-primary:hover {
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.10) inset,
+      0 2px 4px rgba(188,94,63,0.30),
+      0 8px 22px -8px rgba(188,94,63,0.45);
+  }
+
   .btn-outline {
     @apply border border-foreground text-foreground px-6 py-3 rounded-md font-medium transition-all duration-200 hover:bg-foreground hover:text-background;
   }
-  
-  /* Glowing Text Effects */
+  :root:not(.dark) .btn-outline {
+    border-color: hsl(var(--border-strong));
+    background: hsl(var(--card));
+    box-shadow: 0 1px 2px rgba(31,28,24,0.06);
+  }
+  :root:not(.dark) .btn-outline:hover {
+    border-color: hsl(var(--accent));
+    color: hsl(var(--accent));
+    background: hsl(var(--card));
+  }
+  /* Reset for nested .dark scopes (e.g. hero) — otherwise the light-mode
+     rule above paints a dark bg via --card while text stays dark = invisible. */
+  .dark .btn-outline {
+    background: transparent;
+    border-color: hsl(var(--foreground));
+    color: hsl(var(--foreground));
+    box-shadow: none;
+  }
+  .dark .btn-outline:hover {
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+    border-color: hsl(var(--foreground));
+  }
+
+  /* ─── Glowing text (dark mode only — see --glow-strength) ─── */
   .text-glow {
-    text-shadow: 0 0 20px hsl(var(--primary)), 0 0 40px hsl(var(--primary)), 0 0 60px hsl(var(--primary));
+    text-shadow:
+      0 0 20px hsl(var(--glow-color) / var(--glow-strength)),
+      0 0 40px hsl(var(--glow-color) / var(--glow-strength)),
+      0 0 60px hsl(var(--glow-color) / calc(var(--glow-strength) * 0.7));
   }
-  
+
   .text-glow-hero {
-    text-shadow: 0 0 30px hsl(var(--primary)), 0 0 60px hsl(var(--primary)), 0 0 90px hsl(var(--primary)), 0 0 120px hsl(var(--primary));
+    text-shadow:
+      0 0 30px hsl(var(--glow-color) / var(--glow-strength)),
+      0 0 60px hsl(var(--glow-color) / var(--glow-strength)),
+      0 0 90px hsl(var(--glow-color) / calc(var(--glow-strength) * 0.8)),
+      0 0 120px hsl(var(--glow-color) / calc(var(--glow-strength) * 0.6));
   }
-  
+
   .text-glow-subtle {
-    text-shadow: 0 0 10px hsl(var(--primary)/0.5), 0 0 20px hsl(var(--primary)/0.3);
+    text-shadow:
+      0 0 10px hsl(var(--glow-color) / calc(var(--glow-strength) * 0.5)),
+      0 0 20px hsl(var(--glow-color) / calc(var(--glow-strength) * 0.3));
   }
-  
-  /* Professional Card Styles */
+
+  /* ─── Cards — the heart of the light-mode redesign ──────
+     Three-tier shadow system: ambient + key + contact.
+     This is what gives cards real "printed paper" depth on ivory. */
   .card-professional {
-    @apply bg-card border border-border rounded-lg p-6 transition-all duration-200 hover:border-primary/50;
+    @apply bg-card border border-border rounded-lg p-6 transition-all duration-300;
   }
-  
-  /* Stats Card */
+  :root:not(.dark) .card-professional {
+    border-color: hsl(var(--border) / 0.7);
+    box-shadow:
+      0 1px 2px rgba(31,28,24,0.04),                    /* contact */
+      0 4px 16px -6px rgba(31,28,24,0.08),              /* key */
+      0 24px 48px -20px rgba(31,28,24,0.10);            /* ambient */
+  }
+  :root:not(.dark) .card-professional:hover {
+    border-color: hsl(var(--accent) / 0.45);
+    transform: translateY(-2px);
+    box-shadow:
+      0 2px 4px rgba(31,28,24,0.06),
+      0 8px 24px -8px rgba(31,28,24,0.12),
+      0 32px 64px -24px rgba(188,94,63,0.18);
+  }
+  .dark .card-professional {
+    @apply hover:border-primary/50;
+  }
+
   .stats-card {
-    @apply bg-card border border-border rounded-lg p-6 text-center;
+    @apply bg-card border border-border rounded-lg p-6 text-center transition-all duration-300;
   }
-  
-  /* Service Card */
+  :root:not(.dark) .stats-card {
+    border-color: hsl(var(--border) / 0.6);
+    box-shadow:
+      0 1px 2px rgba(31,28,24,0.04),
+      0 6px 20px -8px rgba(31,28,24,0.08);
+  }
+  :root:not(.dark) .stats-card:hover {
+    border-color: hsl(var(--accent) / 0.40);
+    transform: translateY(-2px);
+    box-shadow:
+      0 2px 4px rgba(31,28,24,0.06),
+      0 12px 28px -10px rgba(31,28,24,0.12);
+  }
+
   .service-card {
     @apply bg-card border border-border rounded-lg p-6 relative;
   }
-  
+  :root:not(.dark) .service-card {
+    box-shadow:
+      0 1px 2px rgba(31,28,24,0.04),
+      0 6px 20px -8px rgba(31,28,24,0.08);
+  }
   .service-card.featured {
     @apply border-primary;
   }
-  
-  /* Audio Player */
+
   .audio-player {
-    @apply bg-card border border-border rounded-lg p-6;
+    @apply bg-card border border-border rounded-lg p-6 transition-all duration-300;
   }
-  
-  /* Professional spacing and typography */
+  :root:not(.dark) .audio-player {
+    border-color: hsl(var(--border) / 0.6);
+    box-shadow:
+      0 1px 2px rgba(31,28,24,0.04),
+      0 8px 28px -10px rgba(31,28,24,0.10),
+      0 32px 64px -28px rgba(31,28,24,0.12);
+  }
+
   .section-padding {
     @apply py-20 px-4;
   }
-  
+
   .container-max {
     @apply max-w-none px-8 mx-auto;
   }
 
-  /* Date Input Styling for better visibility */
+  /* ─── Section rhythm (light-mode only) ─────────────────
+     Alternating page/band backgrounds create editorial rhythm
+     so the page doesn't read as a flat white sheet. */
+  .section-band {
+    background-color: hsl(var(--background));
+  }
+  :root:not(.dark) .section-band {
+    background-color: hsl(var(--section-band));
+  }
+
+  /* ─── Section eyebrow — small caps label above headlines ───
+     Used to dignify section headings as "programme entries." */
+  .section-eyebrow {
+    @apply inline-block font-inter text-xs font-semibold uppercase tracking-[0.28em] mb-3;
+    color: hsl(var(--accent));
+  }
+  .dark .section-eyebrow {
+    color: hsl(var(--muted-foreground));
+    letter-spacing: 0.28em;
+  }
+
+  /* ─── Hairline rule under headlines (decorative, restrained) ─── */
+  .rule-accent {
+    display: inline-block;
+    width: 56px;
+    height: 2px;
+    background: hsl(var(--accent));
+    margin: 0.75rem auto 1.25rem;
+    border-radius: 2px;
+  }
+  .dark .rule-accent {
+    background: hsl(var(--primary));
+    opacity: 0.6;
+  }
+
+  /* ─── Photo mat — frames dark photography on light pages ────
+     A small inset that gives B&W performance shots a museum-mat feel
+     instead of bleeding awkwardly onto ivory. */
+  .photo-frame {
+    background: hsl(var(--photo-mat));
+    transition: all 300ms ease;
+  }
+  :root:not(.dark) .photo-frame {
+    box-shadow:
+      0 1px 2px rgba(31,28,24,0.04),
+      0 8px 28px -10px rgba(31,28,24,0.14),
+      0 32px 64px -28px rgba(31,28,24,0.18);
+  }
+
+  /* ─── Hero → body transition ──────────────────────────
+     The Hero section is dark by design (the .dark scope is forced on it).
+     In light mode, the transition from dark hero to ivory body would be
+     a hard cut; this gradient softens it. */
+  .hero-to-body-fade {
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      hsl(var(--background)) 100%
+    );
+  }
+
+  /* Date input — adapts to theme */
   input[type="date"] {
+    color-scheme: light;
+  }
+  .dark input[type="date"] {
     color-scheme: dark;
   }
 
-  input[type="date"]::-webkit-calendar-picker-indicator {
+  .dark input[type="date"]::-webkit-calendar-picker-indicator {
     filter: invert(1);
     cursor: pointer;
     opacity: 1;
   }
 
-  input[type="date"]::-webkit-datetime-edit {
-    color: hsl(var(--foreground));
-  }
-
-  input[type="date"]::-webkit-datetime-edit-text {
-    color: hsl(var(--foreground));
-  }
-
-  input[type="date"]::-webkit-datetime-edit-month-field {
-    color: hsl(var(--foreground));
-  }
-
-  input[type="date"]::-webkit-datetime-edit-day-field {
-    color: hsl(var(--foreground));
-  }
-
+  input[type="date"]::-webkit-datetime-edit,
+  input[type="date"]::-webkit-datetime-edit-text,
+  input[type="date"]::-webkit-datetime-edit-month-field,
+  input[type="date"]::-webkit-datetime-edit-day-field,
   input[type="date"]::-webkit-datetime-edit-year-field {
     color: hsl(var(--foreground));
+  }
+
+  /* ─── Fade-in keyframe (used by hero, was previously missing) ─── */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out both;
   }
 }
