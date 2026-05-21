@@ -9,6 +9,9 @@ const ThemeToggle = () => {
 
   useEffect(() => setMounted(true), []);
 
+  // Karplus-Strong plucked-string synthesis — physical modeling of a nylon
+  // guitar string. Produces a real plucked sound (attack transient + harmonic
+  // decay via feedback delay + body resonance), not a synthetic chime.
   const playSwitchSound = (target: "light" | "dark") => {
     try {
       const Ctor = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
@@ -18,49 +21,88 @@ const ThemeToggle = () => {
       if (ctx.state === "suspended") ctx.resume();
 
       const now = ctx.currentTime;
+      const sampleRate = ctx.sampleRate;
 
-      // Soft filtered "tink" — short sine sweep with a touch of harmonic body
-      const osc = ctx.createOscillator();
-      const overtone = ctx.createOscillator();
+      // Flamenco Phrygian root notes: E5 (light = bright open string),
+      // E4 (dark = warm low E — the tonic of flamenco mode)
+      const frequency = target === "light" ? 659.25 : 329.63;
+      const duration = 1.2;
+      const bufferSize = Math.floor(sampleRate * duration);
+      const period = Math.floor(sampleRate / frequency);
+
+      // Build the plucked-string buffer via Karplus-Strong
+      const buffer = ctx.createBuffer(1, bufferSize, sampleRate);
+      const data = buffer.getChannelData(0);
+
+      // Seed: shaped noise burst (the moment of contact)
+      for (let i = 0; i < period; i++) {
+        const shape = 1 - (i / period) * 0.35;
+        data[i] = (Math.random() * 2 - 1) * shape * 0.7;
+      }
+
+      // Recursion: 2-tap moving-average lowpass in feedback loop produces
+      // the natural overtone decay of a real string
+      const decay = 0.996;
+      for (let i = period; i < bufferSize; i++) {
+        data[i] = (data[i - period] + data[i - period + 1]) * 0.5 * decay;
+      }
+
+      // Soft release at the very end to avoid a tail click
+      const releaseSamples = Math.floor(sampleRate * 0.08);
+      for (let i = 0; i < releaseSamples; i++) {
+        const idx = bufferSize - releaseSamples + i;
+        data[idx] *= 1 - i / releaseSamples;
+      }
+
+      // Body resonance — peaking EQ around 600 Hz to mimic guitar soundbox
+      const body = ctx.createBiquadFilter();
+      body.type = "peaking";
+      body.frequency.value = 620;
+      body.Q.value = 1.4;
+      body.gain.value = 4.5;
+
+      // Slight high-end tame to read as nylon (warm) rather than steel (bright)
+      const tame = ctx.createBiquadFilter();
+      tame.type = "lowpass";
+      tame.frequency.value = 3400;
+      tame.Q.value = 0.7;
+
+      // Master gain — calibrated to sit at roughly -7 dB peak
       const gain = ctx.createGain();
-      const overtoneGain = ctx.createGain();
-      const filter = ctx.createBiquadFilter();
+      gain.gain.value = 0.42;
 
-      filter.type = "lowpass";
-      filter.frequency.value = 4200;
-      filter.Q.value = 0.7;
+      // Synthesized small-hall reverb (no external impulse-response file).
+      // Exponentially decaying white noise = clean, neutral hall.
+      const reverbSeconds = 0.7;
+      const reverbLen = Math.floor(sampleRate * reverbSeconds);
+      const impulse = ctx.createBuffer(2, reverbLen, sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const ir = impulse.getChannelData(ch);
+        for (let i = 0; i < reverbLen; i++) {
+          ir[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / reverbLen, 2.6) * 0.3;
+        }
+      }
+      const reverb = ctx.createConvolver();
+      reverb.buffer = impulse;
+      const reverbSend = ctx.createGain();
+      reverbSend.gain.value = 0.20;
 
-      // Light = airy rising chime; Dark = soft falling tone
-      const startFreq = target === "light" ? 880 : 660;
-      const endFreq = target === "light" ? 1320 : 440;
+      // Source
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
 
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(startFreq, now);
-      osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.11);
-
-      overtone.type = "triangle";
-      overtone.frequency.setValueAtTime(startFreq * 2, now);
-      overtone.frequency.exponentialRampToValueAtTime(endFreq * 2, now + 0.11);
-
-      // Volume envelope — subtle, around -18 dB peak
-      gain.gain.setValueAtTime(0, now);
-      gain.gain.linearRampToValueAtTime(0.16, now + 0.008);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
-
-      overtoneGain.gain.setValueAtTime(0, now);
-      overtoneGain.gain.linearRampToValueAtTime(0.04, now + 0.008);
-      overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
-
-      osc.connect(filter);
-      overtone.connect(overtoneGain);
-      overtoneGain.connect(filter);
-      filter.connect(gain);
+      // Routing: source → body → tame → [dry + reverb send] → destination
+      source.connect(body);
+      body.connect(tame);
+      tame.connect(gain);
       gain.connect(ctx.destination);
 
-      osc.start(now);
-      overtone.start(now);
-      osc.stop(now + 0.18);
-      overtone.stop(now + 0.18);
+      // Parallel reverb path
+      tame.connect(reverb);
+      reverb.connect(reverbSend);
+      reverbSend.connect(ctx.destination);
+
+      source.start(now);
     } catch {
       /* audio unavailable — silently skip */
     }
