@@ -23,8 +23,8 @@ async function generateContentJson() {
 
     if (error) {
         console.error('Error fetching content:', error);
-        // Use default content if error
-        return createDefaultContent();
+        // Fail the build instead of deploying placeholder content over the live site
+        throw new Error('Supabase unreachable; refusing to build with placeholder content');
     }
 
     // Convert Supabase data to content.json format
@@ -252,7 +252,7 @@ async function generateContentJson() {
             }
         });
     } else {
-        return createDefaultContent();
+        throw new Error('Supabase returned no site_content rows; refusing to build with placeholder content');
     }
 
     return content;
