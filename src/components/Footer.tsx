@@ -86,11 +86,11 @@ const Footer = () => {
               <span className="text-primary/80 font-medium">Bassel Tarhini</span>
               <span>-</span>
               <a 
-                href="mailto:basseltar2016@gmail.com" 
+                href="mailto:refineanddeploy@gmail.com" 
                 className="text-primary/80 hover:text-primary transition-colors duration-300 font-medium underline decoration-primary/30 hover:decoration-primary"
                 title="Contact Developer"
               >
-                basseltar2016@gmail.com
+                refineanddeploy@gmail.com
               </a>
             </p>
           </div>
