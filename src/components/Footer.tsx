@@ -83,8 +83,6 @@ const Footer = () => {
           <div className="mt-6 pt-4 border-t border-border/50">
             <p className="text-xs text-muted-foreground/70 flex items-center justify-center gap-1 flex-wrap">
               <span>Website built by</span>
-              <span className="text-primary/80 font-medium">Bassel Tarhini</span>
-              <span>-</span>
               <a 
                 href="mailto:refineanddeploy@gmail.com" 
                 className="text-primary/80 hover:text-primary transition-colors duration-300 font-medium underline decoration-primary/30 hover:decoration-primary"
